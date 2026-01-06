@@ -1,0 +1,427 @@
+/* ================== MODAL OVERLAY ================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* ================== MODAL CONTAINER ================== */
+.modal-container {
+  background: #ffffff;
+  width: 720px;
+  max-height: 85vh;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* ================== HEADER ================== */
+.modal-header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.modal-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* ================== SEARCH ================== */
+.modal-search {
+  padding: 12px 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.modal-search input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+}
+
+/* ================== BODY ================== */
+.modal-body {
+  padding: 16px 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* ================== PRODUCT BLOCK ================== */
+.product-block {
+  margin-bottom: 16px;
+}
+
+/* ================== PRODUCT HEADER ================== */
+.product-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+/* ✅ IMAGE FIX (FINAL & GUARANTEED) */
+.product-image {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #111827;
+}
+
+/* ================== VARIANTS ================== */
+.variant-list {
+  margin-left: 52px;
+  margin-top: 6px;
+}
+
+/* ================== VARIANT ROW ================== */
+.variant-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0;
+  padding-left: 10px;
+  font-size: 14px;
+}
+
+.variant-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.variant-left input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #047857;
+}
+
+.variant-title {
+  color: #111827;
+}
+
+.variant-right {
+  display: flex;
+  gap: 20px;
+}
+
+.variant-stock {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.variant-price {
+  font-weight: 500;
+}
+
+/* ================== LOADER ================== */
+.modal-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 0;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #22c55e;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.modal-error {
+  padding: 20px;
+  text-align: center;
+  color: #dc2626;
+}
+
+/* ================== FOOTER ================== */
+.modal-footer {
+  padding: 14px 20px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ================== BUTTONS ================== */
+.modal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Secondary */
+button:not(.btn-primary) {
+  background: #f3f4f6;
+  border: 1px solid #d1d5db;
+}
+
+/* Primary */
+.btn-primary {
+  background: #22c55e;
+  border: none;
+  color: white;
+}
+/* ================== ADD PRODUCT BUTTON ================== */
+.add-product-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.add-product-btn {
+  background: #ffffff;
+  border: 2px solid #047857;
+  color: #047857;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-product-btn:hover {
+  background: #ecfdf5;
+}
+/* ================== PRODUCT ROW WRAPPER ================== */
+.product-row-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2px; /* space between multiple product rows */
+  margin-bottom: 12px;
+  width: 100%; /* ensures it fills the container */
+}
+
+/* Optional: add subtle hover effect for the row wrapper */
+.product-row-wrapper:hover .product-row {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s ease-in-out;
+  border-radius: 6px;
+}
+
+/* Variant rows inside wrapper */
+.product-row-wrapper .variant-row-selected {
+  margin-left: 40px; /* indent to align under product */
+}
+
+/* Add smooth expand/collapse for variants */
+.product-row-wrapper .variant-toggle {
+  transition: color 0.2s ease;
+}
+
+/* ================== PRODUCT ROW ================== */
+.product-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 400px 50px; /* index, product, discount, remove */
+  align-items: center;
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  gap: 12px;
+}
+
+/* Row index / drag handle */
+.row-index {
+  color: #9ca3af;
+  cursor: grab;
+  text-align: center;
+}
+
+/* PRODUCT COLUMN */
+.product-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.product-pill {
+  background: #e5e7eb;
+  padding: 6px 10px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.edit-icon {
+  font-size: 12px;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+/* DISCOUNT COLUMN */
+.discount-col {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+.add-discount-btn {
+  border: 1px dashed #047857;
+  background: #ecfdf5;
+  color: #047857;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.add-discount-btn:hover {
+  background: #d1fae5;
+}
+
+.discount-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.discount-input,
+.discount-select {
+  padding: 6px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+/* REMOVE BUTTON */
+.remove-btn {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.remove-btn:hover {
+  color: #ef4444;
+  transition: 0.2s;
+}
+
+/* ================== VARIANT ROW ================== */
+.variant-row-selected {
+  display: grid;
+  grid-template-columns: 1fr 400px 50px; /* variant title, discount, remove */
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: #f9fafb;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+}
+
+.variant-pill {
+  background: #e5e7eb;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.variant-row-selected .discount-wrapper {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.variant-row-selected .remove-btn {
+  justify-self: center;
+}
+
+/* ================== VARIANT TOGGLE ================== */
+.variant-toggle {
+  font-size: 13px;
+  color: #047857;
+  cursor: pointer;
+  width: fit-content;
+  user-select: none;
+}
+
+.variant-toggle:hover {
+  text-decoration: underline;
+}
+
+/* ================== PRODUCT CARD ================== */
+.product-card {
+  background: #ffffff;          /* white background */
+  padding: 24px 32px;           /* more space on left and right */
+  border-radius: 12px;          /* rounded corners */
+  max-width: 900px;             /* card width */
+  margin: 20px auto;            /* center the card with vertical spacing */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* subtle boundary shadow */
+  border: 1px solid #e5e7eb;   /* light border for boundary */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;                    /* spacing between header, rows, and picker */
+}
+
+/* Optional: header styling inside the card */
+.product-card h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+/* Add some spacing for ProductPicker */
+.product-card > .product-picker-wrapper {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;   /* add button aligned right */
+}
+
+
